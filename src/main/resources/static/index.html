@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paolo's · Sistema de Gestión (SGP v1)</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="busy" class="busy" hidden>Conectando con la base de datos… (si Neon estaba dormida puede tardar unos segundos)</div>
+
+<section id="login" class="login" hidden>
+  <form class="card login-card" onsubmit="return doLogin(event)">
+    <h1>🍕 Paolo's</h1>
+    <p class="muted">Sistema de Gestión (SGP v1)</p>
+    <div id="login-msg" class="alert err" hidden></div>
+    <label>Usuario <input id="l-user" autocomplete="username" required autofocus></label>
+    <label>Contraseña <input id="l-pass" type="password" autocomplete="current-password" required></label>
+    <button class="btn big" type="submit">Ingresar</button>
+    <button class="btn link" type="button" onclick="probarConexion()">Probar conexión a Neon</button>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <div class="brand">🍕 Paolo's <small id="who"></small></div>
+    <div class="hdr-right">
+      <button class="btn small" id="bell" onclick="toggleBell()" hidden>🔔 <span id="bell-n">0</span></button>
+      <button class="btn small" onclick="cambiarMiPassword()">Mi contraseña</button>
+      <button class="btn small" onclick="logout()">Salir</button>
+    </div>
+  </header>
+  <div id="bell-box" class="bell-box" hidden></div>
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+
+<script src="js/core.js"></script>
+<script src="js/ventas.js"></script>
+<script src="js/inventario.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/reportes.js"></script>
+<script>init();</script>
+</body>
+</html>

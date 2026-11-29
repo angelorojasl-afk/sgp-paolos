@@ -1,0 +1,17 @@
+# Blueprint de Render cuando subes la carpeta sgp-paolos-v1 directamente a GitHub.
+services:
+  - type: web
+    name: sgp-paolos-v1
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_USER
+        value: ""
+      - key: DB_PASSWORD
+        value: ""
+      - key: MODO_DEGRADADO
+        value: "false"
